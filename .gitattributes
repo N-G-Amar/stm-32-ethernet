@@ -1,0 +1,3 @@
+# Third-party code bundled for a self-contained build: exclude from GitHub language stats
+Drivers/** linguist-vendored
+Middlewares/** linguist-vendored
