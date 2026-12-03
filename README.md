@@ -176,4 +176,4 @@ stm-32-ethernet/
 
 ## Licenses
 
-Code in `CM7/Net`, `CM7/Core`, `CM4/Core`, `PC` and `test` belongs to this project. The bundled third-party code keeps its own license: STM32H7 HAL and CMSIS device files (BSD-3-Clause, STMicroelectronics), CMSIS Core (Apache-2.0, Arm), and lwIP (BSD, see `Middlewares/Third_Party/LwIP/COPYING`).
+This project's own code is released under the **MIT License** (see `LICENSE`). The bundled third-party code keeps its own license: STM32H7 HAL and CMSIS device files (BSD-3-Clause, STMicroelectronics), CMSIS Core (Apache-2.0, Arm), and lwIP (BSD, see `Middlewares/Third_Party/LwIP/COPYING`).
