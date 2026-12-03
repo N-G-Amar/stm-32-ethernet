@@ -1,0 +1,28 @@
+name: build
+on: [push, pull_request]
+jobs:
+  firmware:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y gcc-arm-none-eabi libnewlib-arm-none-eabi
+      - run: make -j$(nproc)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: firmware
+          path: |
+            build/CM7/*.elf
+            build/CM7/*.hex
+            build/CM4/*.elf
+            build/CM4/*.hex
+  protocol-test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: gcc -Wall -O2 -I test/stubs -I CM7/Net/Inc test/host_server.c CM7/Net/Src/amr_link.c CM7/Net/Src/amr_proto.c -o host_server
+      - run: |
+          ./host_server &
+          sleep 0.5
+          python3 PC/amr_client.py --ip 127.0.0.1 ping -n 200
+          python3 PC/amr_client.py --ip 127.0.0.1 status
+          python3 PC/amr_client.py --ip 127.0.0.1 vel 0.2 0.1 --rate 20 --duration 1

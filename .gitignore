@@ -1,0 +1,10 @@
+build/
+CM7/Debug/
+CM7/Release/
+CM4/Debug/
+CM4/Release/
+.metadata/
+.settings/
+*.launch.bak
+__pycache__/
+*.su
